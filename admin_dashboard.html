@@ -1,0 +1,240 @@
+{% extends 'ecom/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+  }
+  
+  .main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+  
+  .dashboard-section {
+    width: 100%;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .recent-bookings-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .bookings-container {
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  .bookings-header {
+    background: linear-gradient(135deg,rgb(186, 187, 188), #e3e5eaff);
+    padding: 15px;
+    color: white;
+    text-align: center;
+  }
+
+  .bookings-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .bookings-table {
+    width: 100%;
+    font-size: 14px;
+    border-collapse: collapse;
+  }
+
+  .bookings-table thead th {
+    padding: 12px 15px;
+    text-align: center;
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+    color: #495057;
+    font-weight: 600;
+  }
+
+  .bookings-table tbody td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #e9ecef;
+    vertical-align: middle;
+  }
+
+  .customer-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .customer-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .product-image {
+    width: 42px;
+    height: 42px;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 1px solid #e9ecef;
+  }
+
+  .status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 100px;
+  }
+
+  .status-pending {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #d1a308;
+  }
+
+  .status-delivered {
+    background-color: rgba(28, 200, 138, 0.15);
+    color: #1cc88a;
+  }
+
+  .status-out {
+    background-color: rgba(54, 185, 204, 0.15);
+    color: #36b9cc;
+  }
+
+  .status-other {
+    background-color: rgba(233, 236, 239, 0.5);
+    color: #495057;
+  }
+
+  .no-bookings {
+    padding: 30px;
+    text-align: center;
+    color: #6c757d;
+  }
+
+  .no-bookings i {
+    font-size: 40px;
+    color: #dee2e6;
+    margin-bottom: 10px;
+  }
+
+  .no-bookings h5 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #343a40;
+  }
+</style>
+
+<div class="main-container">
+  <!-- Dashboard Cards Section -->
+  <div class="dashboard-section">
+    {% include 'ecom/admin_dashboard_cards.html' %}
+  </div>
+
+  <!-- Recent Bookings Section -->
+  <div class="recent-bookings-section">
+    <div class="bookings-container">
+      <div class="bookings-header">
+        <h6 class="bookings-title">
+          <i class="fas fa-shopping-cart"></i> RECENT BOOKINGS
+        </h6>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="bookings-table">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Contact</th>
+              <th>Address</th>
+              <th>Product</th>
+              <th>Image</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if data %}
+              {% for product,customer,order in data %}
+              <tr>
+                {% for c in customer %}
+                <td>
+                  <div class="customer-info">
+                    {% if c.profile_pic %}
+                      <img src="{% static c.profile_pic.url %}" class="customer-avatar" alt="Customer">
+                    {% else %}
+                      <div class="customer-avatar" style="background-color: #e9ecef; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-user" style="color: #adb5bd;"></i>
+                      </div>
+                    {% endif %}
+                    <span>{{ c.get_name }}</span>
+                  </div>
+                </td>
+                <td>{{ c.mobile }}</td>
+                <td>{{ order.address|truncatechars:25 }}</td>
+                {% endfor %}
+                
+                {% for p in product %}
+                <td>Keyboard</td>
+                <td>
+                 <img src="static/product_image/i6.jpeg" class="product-image" alt="Keyboard"> 
+                </td>
+                <td>
+                  {% if order.status == 'Pending' %}
+                    <span class="status-badge status-pending">{{ order.status }}</span>
+                  {% elif order.status == 'Delivered' %}
+                    <span class="status-badge status-delivered">{{ order.status }}</span>
+                  {% elif order.status == 'Out for Delivery' %}
+                    <span class="status-badge status-out">{{ order.status }}</span>
+                  {% else %}
+                    <span class="status-badge status-other">{{ order.status }}</span>
+                  {% endif %}
+                </td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="6">
+                  <div class="no-bookings">
+                    <i class="fas fa-box-open"></i>
+                    <h5>No Recent Bookings Found</h5>
+                    <p>There are currently no bookings to display</p>
+                  </div>
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+{% endblock content %}

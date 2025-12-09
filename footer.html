@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    footer {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 0;
+      background-color: #280eceff; 
+      color: #f7f9fbff; 
+      font-family: Arial, sans-serif;
+      width: 100%;
+      border-top: 1px solid #333; 
+    }
+
+    /* Footer Logo (absolute left middle) - Made smaller */
+    .footer-logo {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .footer-logo img {
+      width: 80px;
+      height: auto;
+      filter: brightness(0.8) contrast(1.2); /* Enhanced visibility */
+      transition: transform 0.3s ease;
+    }
+
+    .footer-logo:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Footer Content */
+    .footer-content {
+      max-width: 1000px;
+      width: 80%;
+      text-align: center;
+      margin-left: 60px;
+      color: #4d8bf0; /* Blue text */
+    }
+
+    .footer-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+
+    .footer-content thead td {
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding-bottom: 1rem;
+      color: #6da2ff; /* Lighter blue for headers */
+      text-align: center;
+    }
+
+    .footer-content tbody td {
+      padding: 0.5rem;
+      color: #4d8bf0; /* Blue text */
+      text-align: center;
+    }
+
+    /* Social Icons Row */
+    .social-icons-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .social-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .icon-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #333; /* Dark grey buttons */
+      color: #4d8bf0; /* Blue icons */
+      font-size: 20px;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .icon-button:hover {
+      background-color: #444; /* Lighter grey on hover */
+      transform: scale(1.1);
+    }
+
+    .fa-facebook { background-color: #3b5998; color: white; }
+    .fa-instagram { background-color: #E1306C; color: white; }
+    .fa-whatsapp { background-color: #25D366; color: white; }
+    .fa-twitter { background-color: #1DA1F2; color: white; }
+
+    .social-label {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #6da2ff; /* Lighter blue for labels */
+    }
+
+    footer p {
+      font-size: 0.85rem;
+      color: #6da2ff; /* Lighter blue for copyright text */
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    a {
+      color: #4d8bf0; /* Blue links */
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #6da2ff; /* Lighter blue on hover */
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .footer-logo {
+        position: static;
+        transform: none;
+        margin-bottom: 20px;
+        left: auto;
+      }
+
+      .footer-content {
+        margin-left: 0;
+        width: 90%;
+      }
+
+      .social-icons-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .footer-content table {
+        width: 100%;
+        display: block;
+      }
+
+      .footer-content thead, .footer-content tbody {
+        display: block;
+      }
+
+      .footer-content tr {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-logo img {
+        width: 60px;
+      }
+      
+      .icon-button {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <footer>
+    <!-- Logo: Bottom Left Side (Vertically Centered) -->
+    <div class="footer-logo">
+      <img src="{% static 'images/beauroi_logo.png' %}" alt="Beauroi Logo">
+    </div>
+
+    <!-- Main Footer Content -->
+    <div class="footer-content">
+      <table>
+        <thead>
+          <tr>
+            <td>Get to know us</td>
+            <td>Connect with us</td>
+            <td>Make Money with us</td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="{% url 'aboutus' %}">About</a></td>
+            <td rowspan="3">
+              <div class="social-icons-row">
+                <div class="social-item">
+                  <a href="https://www.instagram.com/YourUsername" target="_blank" class="icon-button fa fa-instagram"></a>
+                  <span class="social-label">Instagram</span>
+                </div>
+                <div class="social-item">
+                  <a href="https://wa.me/919876543210" target="_blank" class="icon-button fa fa-whatsapp"></a>
+                  <span class="social-label">WhatsApp</span>
+                </div>
+                <div class="social-item">
+                  <a href="https://www.twitter.com/YourHandle" target="_blank" class="icon-button fa fa-twitter"></a>
+                  <span class="social-label">Twitter</span>
+                </div>
+              </div>
+            </td>
+            <td><a href="#">Sell on Beauroi</a></td>
+          </tr>
+          <tr>
+            <td><a href="#">Careers</a></td>
+            <td><a href="#">Become an Affiliate</a></td>
+          </tr>
+          <tr>
+            <td><a href="#">Blog</a></td>
+            <td><a href="#">Advertise Your Products</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>&copy; 2023 Beauroi. All Rights Reserved. <br>Updated by Guhan.A.R</p>
+    </div>
+  </footer>
+</body>
+</html>

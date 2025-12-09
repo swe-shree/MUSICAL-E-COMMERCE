@@ -1,0 +1,425 @@
+{% extends 'ecom/homebase.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  .section-title {
+    text-align: center;
+    color: #3E454C;
+    margin: 30px 0;
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  .horizontal-scroll-container {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 20px 10px;
+    background-color: #f9f9f9;
+    margin-bottom: 40px;
+    scrollbar-width: thin;
+    scrollbar-color: #ddd #f9f9f9;
+  }
+
+  .horizontal-scroll-container::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .horizontal-scroll-container::-webkit-scrollbar-track {
+    background: #f9f9f9;
+  }
+
+  .horizontal-scroll-container::-webkit-scrollbar-thumb {
+    background-color: #ddd;
+    border-radius: 10px;
+  }
+
+  .product-card {
+    display: inline-block;
+    vertical-align: top;
+    width: 280px;
+    margin: 0 15px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #eee;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .product-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+
+  .product-details {
+    padding: 18px;
+    text-align: center;
+  }
+
+  .product-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 10px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .price-container {
+    margin: 12px 0;
+  }
+
+  .current-price {
+    font-weight: 700;
+    color: #198754;
+    font-size: 18px;
+  }
+
+  .original-price {
+    color: #888;
+    font-size: 14px;
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+
+  .btn-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+  }
+
+  .btn-add-to-cart {
+    background-color: #198754;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+    flex-grow: 1;
+    margin-right: 8px;
+  }
+
+  .btn-add-to-cart:hover {
+    background-color: #157347;
+  }
+
+  .btn-view-details {
+    background-color: transparent;
+    border: 1px solid #198754;
+    color: #198754;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .btn-view-details:hover {
+    background-color: #198754;
+    color: white;
+  }
+
+  .badge-discount {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #dc3545;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Modal for description */
+  .modal-content {
+    border-radius: 12px;
+  }
+
+  .modal-header {
+    border-bottom: 1px solid #eee;
+    padding: 15px 20px;
+  }
+
+  .modal-title {
+    font-weight: 600;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .modal-footer {
+    border-top: 1px solid #eee;
+  }
+</style>
+
+{% include "ecom/banner.html" %}
+
+<h3 class="section-title">Musical Instruments</h3>
+
+<div class="horizontal-scroll-container">
+
+  <!-- Tabla -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="badge-discount">20% OFF</span>
+      <img class="product-image" src="{% static 'product_image/i2.jpeg' %}" alt="Tabla">
+    </div>
+    <div class="product-details">
+      <h5 class="product-title">Tabla</h5>
+      <div class="price-container">
+        <span class="current-price">₹1200</span>
+        <span class="original-price">₹1500</span>
+      </div>
+      <div class="btn-container">
+        <button class="btn-add-to-cart">
+          <i class="fa fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="btn-view-details" data-bs-toggle="modal" data-bs-target="#productModal1">
+          Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guitar -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="badge-discount">14% OFF</span>
+      <img class="product-image" src="{% static 'product_image/i3.png' %}" alt="Guitar">
+    </div>
+    <div class="product-details">
+      <h5 class="product-title">Guitar</h5>
+      <div class="price-container">
+        <span class="current-price">₹3000</span>
+        <span class="original-price">₹3500</span>
+      </div>
+      <div class="btn-container">
+        <button class="btn-add-to-cart">
+          <i class="fa fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="btn-view-details" data-bs-toggle="modal" data-bs-target="#productModal2">
+          Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Golden Brass -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="badge-discount">8% OFF</span>
+      <img class="product-image" src="{% static 'product_image/i4.jpeg' %}" alt="Golden Brass">
+    </div>
+    <div class="product-details">
+      <h5 class="product-title">Golden Brass</h5>
+      <div class="price-container">
+        <span class="current-price">₹4500</span>
+        <span class="original-price">₹4900</span>
+      </div>
+      <div class="btn-container">
+        <button class="btn-add-to-cart">
+          <i class="fa fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="btn-view-details" data-bs-toggle="modal" data-bs-target="#productModal3">
+          Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Piano -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="badge-discount">13% OFF</span>
+      <img class="product-image" src="{% static 'product_image/i7.jpeg' %}" alt="Piano">
+    </div>
+    <div class="product-details">
+      <h5 class="product-title">Piano</h5>
+      <div class="price-container">
+        <span class="current-price">₹10000</span>
+        <span class="original-price">₹11500</span>
+      </div>
+      <div class="btn-container">
+        <button class="btn-add-to-cart">
+          <i class="fa fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="btn-view-details" data-bs-toggle="modal" data-bs-target="#productModal4">
+          Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flute -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="badge-discount">20% OFF</span>
+      <img class="product-image" src="{% static 'product_image/i8.jpeg' %}" alt="Flute">
+    </div>
+    <div class="product-details">
+      <h5 class="product-title">Flute</h5>
+      <div class="price-container">
+        <span class="current-price">₹800</span>
+        <span class="original-price">₹1000</span>
+      </div>
+      <div class="btn-container">
+        <button class="btn-add-to-cart">
+          <i class="fa fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="btn-view-details" data-bs-toggle="modal" data-bs-target="#productModal5">
+          Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Violin -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="badge-discount">12% OFF</span>
+      <img class="product-image" src="{% static 'product_image/i9.jpeg' %}" alt="Violin">
+    </div>
+    <div class="product-details">
+      <h5 class="product-title">Violin</h5>
+      <div class="price-container">
+        <span class="current-price">₹2800</span>
+        <span class="original-price">₹3200</span>
+      </div>
+      <div class="btn-container">
+        <button class="btn-add-to-cart">
+          <i class="fa fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="btn-view-details" data-bs-toggle="modal" data-bs-target="#productModal6">
+          Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saxophone -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="badge-discount">11% OFF</span>
+      <img class="product-image" src="{% static 'product_image/i10.jpeg' %}" alt="Saxophone">
+    </div>
+    <div class="product-details">
+      <h5 class="product-title">Saxophone</h5>
+      <div class="price-container">
+        <span class="current-price">₹6200</span>
+        <span class="original-price">₹7000</span>
+      </div>
+      <div class="btn-container">
+        <button class="btn-add-to-cart">
+          <i class="fa fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="btn-view-details" data-bs-toggle="modal" data-bs-target="#productModal7">
+          Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Veena -->
+  <div class="product-card">
+    <div class="product-image-container">
+      <span class="badge-discount">11% OFF</span>
+      <img class="product-image" src="{% static 'product_image/i1.jpeg' %}" alt="Veena">
+    </div>
+    <div class="product-details">
+      <h5 class="product-title">Veena</h5>
+      <div class="price-container">
+        <span class="current-price">₹4000</span>
+        <span class="original-price">₹4500</span>
+      </div>
+      <div class="btn-container">
+        <button class="btn-add-to-cart">
+          <i class="fa fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="btn-view-details" data-bs-toggle="modal" data-bs-target="#productModal8">
+          Details
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Product Modals for Descriptions -->
+<!-- Tabla Modal -->
+<div class="modal fade" id="productModal1" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Tabla Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>The tabla is a pair of twin hand drums from the Indian subcontinent. It consists of a small right-hand drum called dayan and a larger metal one called bayan. The tabla is used in classical, religious, and popular music.</p>
+        <p><strong>Features:</strong></p>
+        <ul>
+          <li>Handcrafted from high-quality sheesham wood</li>
+          <li>Goatskin heads for authentic sound</li>
+          <li>Includes tuning hammer and carrying case</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Guitar Modal -->
+<div class="modal fade" id="productModal2" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Guitar Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>A six-string musical instrument for rhythm and melody lovers. Perfect for beginners and intermediate players with its comfortable neck and balanced tone.</p>
+        <p><strong>Features:</strong></p>
+        <ul>
+          <li>Spruce top with mahogany back and sides</li>
+          <li>Rosewood fingerboard</li>
+          <li>Includes gig bag, picks, and extra strings</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add similar modals for other products (3-8) -->
+<!-- You can copy the modal structure above and modify content for each product -->
+
+{% endblock content %}

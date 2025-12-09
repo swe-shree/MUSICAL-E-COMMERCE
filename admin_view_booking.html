@@ -1,0 +1,410 @@
+{% extends 'ecom/admin_base.html' %}
+{% load static %}
+{% block content %}
+
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-color: #4e73df;
+      --secondary-color: #2e59d9;
+      --success-color: #1cc88a;
+      --danger-color: #e74a3b;
+      --warning-color: #f6c23e;
+      --info-color: #36b9cc;
+      --light-bg: #f8f9fc;
+      --dark-text: #5a5c69;
+      --border-color: #e3e6f0;
+      --card-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    }
+    
+    .order-panel {
+      margin: 2rem auto;
+      max-width: 95%;
+      border-radius: 0.5rem;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      border: none;
+      background-color: white;
+    }
+    
+    .panel-header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 1.25rem 1.5rem;
+      border-radius: 0.5rem 0.5rem 0 0;
+    }
+    
+    .panel-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .panel-title i {
+      margin-right: 0.75rem;
+    }
+    
+    .panel-title .badge {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10rem;
+      font-weight: 600;
+    }
+    
+    #orders-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 0;
+    }
+    
+    #orders-table thead th {
+      background-color: var(--light-bg);
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      color: var(--dark-text);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--border-color);
+      vertical-align: middle;
+    }
+    
+    #orders-table tbody td {
+      padding: 1rem 1.25rem;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--dark-text);
+    }
+    
+    #orders-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    
+    #orders-table tbody tr:hover {
+      background-color: rgba(78, 115, 223, 0.05);
+    }
+    
+    .customer-info {
+      display: flex;
+      align-items: center;
+    }
+    
+    .customer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 0.75rem;
+      border: 2px solid #fff;
+      box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+    }
+    
+    .no-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #dddfeb;
+      color: #b7b9cc;
+      font-size: 1rem;
+      margin-right: 0.75rem;
+    }
+    
+    .product-image {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.2s;
+    }
+    
+    .product-image:hover {
+      transform: scale(1.5);
+      z-index: 10;
+      position: relative;
+      box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+    }
+    
+    .status-badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: capitalize;
+      display: inline-block;
+      min-width: 90px;
+      text-align: center;
+    }
+    
+    .status-pending {
+      background-color: rgba(246, 194, 62, 0.2);
+      color: #d1a308;
+    }
+    
+    .status-delivered {
+      background-color: rgba(28, 200, 138, 0.2);
+      color: var(--success-color);
+    }
+    
+    .status-cancelled {
+      background-color: rgba(231, 74, 59, 0.2);
+      color: var(--danger-color);
+    }
+    
+    .status-on-hold {
+      background-color: rgba(54, 185, 204, 0.2);
+      color: var(--info-color);
+    }
+    
+    .action-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .btn-action {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      padding: 0;
+      transition: all 0.2s;
+      border: none;
+    }
+    
+    .btn-edit {
+      background-color: var(--warning-color);
+      color: #000;
+    }
+    
+    .btn-edit:hover {
+      background-color: #e0b22e;
+      color: #000;
+      transform: translateY(-1px);
+    }
+    
+    .btn-delete {
+      background-color: var(--danger-color);
+      color: white;
+    }
+    
+    .btn-delete:hover {
+      background-color: #d23a2d;
+      transform: translateY(-1px);
+    }
+    
+    .empty-state {
+      padding: 3rem;
+      text-align: center;
+    }
+    
+    .empty-icon {
+      font-size: 3rem;
+      color: #dddfeb;
+      margin-bottom: 1rem;
+    }
+    
+    .empty-title {
+      font-size: 1.25rem;
+      color: var(--dark-text);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    .empty-text {
+      color: #b7b9cc;
+      margin-bottom: 1.5rem;
+    }
+    
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .dataTables_wrapper .dataTables_filter input {
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.375rem 0.75rem;
+    }
+    
+    .dataTables_wrapper .dataTables_length select {
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.375rem 1.75rem 0.375rem 0.75rem;
+    }
+    
+    @media (max-width: 768px) {
+      .order-panel {
+        margin: 1rem auto;
+      }
+      
+      #orders-table thead {
+        display: none;
+      }
+      
+      #orders-table tbody tr {
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        position: relative;
+      }
+      
+      #orders-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem;
+        border: none;
+      }
+      
+      #orders-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--dark-text);
+        margin-right: 1rem;
+      }
+      
+      .action-btns {
+        justify-content: flex-end;
+      }
+      
+      .product-image:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<div class="order-panel">
+  <div class="panel-header">
+    <h6 class="panel-title">
+      <i class="fas fa-shopping-cart"></i> Order Management
+      <span class="badge bg-white text-primary">{{ data|length }} Orders</span>
+    </h6>
+  </div>
+  
+  <div class="table-responsive">
+    <table class="table table-hover" id="orders-table">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Contact</th>
+          <th>Shipping Address</th>
+          <th>Product</th>
+          <th>Image</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if data %}
+          {% for product,customer,order in data %}
+          <tr>
+            {% for c in customer %}
+            <td data-label="Customer">
+              <div class="customer-info">
+                {% if c.profile_pic %}
+                  <img src="{% static c.profile_pic.url %}" class="customer-avatar" alt="Customer">
+                {% else %}
+                  <div class="no-avatar">
+                    <i class="fas fa-user"></i>
+                  </div>
+                {% endif %}
+                <span>{{ c.get_name }}</span>
+              </div>
+            </td>
+            <td data-label="Contact">{{ c.mobile }}</td>
+            <td data-label="Address">{{ order.address|truncatechars:30 }}</td>
+            {% endfor %}
+            
+            {% for p in product %}
+            <td data-label="Product">{{ p.name }}</td>
+            <td data-label="Image">
+              <img src="static/product_image/i6.jpeg " class="product-image" alt="{{ p.name }}">
+            </td>
+            <td data-label="Status">
+              <span class="status-badge status-{{ order.status|lower }}">{{ order.status }}</span>
+            </td>
+            <td data-label="Actions">
+              <div class="action-btns">
+                <a href="{% url 'update-order' order.id %}" class="btn btn-action btn-edit" title="Update">
+                  <i class="fas fa-edit"></i>
+                </a>
+                <a href="{% url 'delete-order' order.id %}" class="btn btn-action btn-delete" title="Delete">
+                  <i class="fas fa-trash-alt"></i>
+                </a>
+              </div>
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="7" class="text-center py-4">
+              <div class="empty-state">
+                <i class="fas fa-box-open empty-icon"></i>
+                <h5 class="empty-title">No Orders Found</h5>
+                <p class="empty-text">There are currently no orders in the system.</p>
+              </div>
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+  $(document).ready(function() {
+    $('#orders-table').DataTable({
+      responsive: true,
+      language: {
+        search: "_INPUT_",
+        searchPlaceholder: "Search orders...",
+        lengthMenu: "Show _MENU_ orders",
+        info: "Showing _START_ to _END_ of _TOTAL_ orders",
+        infoEmpty: "No orders found",
+        infoFiltered: "(filtered from _MAX_ total orders)",
+        zeroRecords: "No matching orders found",
+        paginate: {
+          first: "First",
+          last: "Last",
+          next: "<i class='fas fa-chevron-right'></i>",
+          previous: "<i class='fas fa-chevron-left'></i>"
+        }
+      },
+      dom: '<"top"<"row"<"col-md-6"l><"col-md-6"f>>>rt<"bottom"<"row"<"col-md-6"i><"col-md-6"p>>>',
+      initComplete: function() {
+        $('.dataTables_filter input').addClass('form-control');
+        $('.dataTables_length select').addClass('form-select');
+      }
+    });
+    
+    // Add tooltips to action buttons
+    $('[title]').tooltip({
+      trigger: 'hover',
+      placement: 'top'
+    });
+  });
+</script>
+
+{% endblock content %}

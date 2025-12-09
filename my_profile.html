@@ -1,0 +1,98 @@
+{% extends 'ecom/customer_base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  .profile-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px;
+  }
+
+  .profile-pic-container {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .profile-pic-container h2 {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+
+  .profile-pic {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-white {
+    background: #fff;
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  .info p {
+    font-size: 18px;
+    margin: 12px 0;
+    color: #333;
+  }
+
+  .edit-btn {
+    margin-top: 30px;
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background-color: #0d6efd;
+    color: #fff;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .edit-btn:hover {
+    background-color: #084298;
+    transform: scale(1.05);
+  }
+</style>
+
+<div class="profile-wrapper">
+  <div class="profile-pic-container">
+    <h2>Your Profile</h2>
+    {% if customer.profile_pic %}
+      <img src="{% static customer.profile_pic.url %}" alt="" class="profile-pic">
+    {% else %}
+      <img src="{% static 'default-profile.png' %}" alt="" class="profile-pic">
+    {% endif %}
+  </div>
+
+  <div class="card-white">
+    <div class="info">
+      <p><strong>Username:</strong> {{ request.user }}</p>
+      <p><strong>Address:</strong> {{ customer.address }}</p>
+      <p><strong>Contact:</strong> {{ customer.mobile }}</p>
+    </div>
+
+    <a href="/edit-profile" class="edit-btn">
+      <i class="bi bi-pencil-square"></i> Edit Profile
+    </a>
+  </div>
+</div>
+
+{% endblock content %}
